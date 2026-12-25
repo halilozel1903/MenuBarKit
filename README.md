@@ -4,13 +4,13 @@
 
 <p align="center">
   <a href="https://github.com/halilozel1903/MenuBarKit/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/MenuBarKit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white" alt="Swift 6.2">
+  <img src="https://img.shields.io/badge/Swift-6.2%2B-F05138?logo=swift&logoColor=white" alt="Swift 6.2 or newer">
   <img src="https://img.shields.io/badge/macOS-14%2B%20%C2%B7%20Liquid%20Glass%20on%2026-000000?logo=apple" alt="macOS 14+">
   <img src="https://img.shields.io/badge/SPM-compatible-brightgreen" alt="Swift Package Manager">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
 </p>
 
-**MenuBarKit** has the parts every macOS menu bar app needs, so you can write the part that is yours: a **menu bar window** with a header, sections, rows and a Settings/Quit footer, a **settings window** with General, Shortcuts and About tabs, **Open at Login**, a **global keyboard shortcut** the user can change, and an **update prompt** fed by a JSON file. Buttons use Liquid Glass on macOS 26; everything runs on macOS 14.
+**MenuBarKit** has the parts every macOS menu bar app needs, so you can write the part that is yours: a **menu bar window** with a header, sections, rows and a Settings/Quit footer, a **settings window** with General, Shortcuts and About tabs, **Open at Login**, a **global keyboard shortcut** the user can change, and an **update prompt** fed by a JSON file. Buttons use Liquid Glass on macOS 26+; everything runs on macOS 14.
 
 ```swift
 @main
@@ -32,7 +32,7 @@ struct TempoApp: App {
 
 ## Screenshots
 
-Rendered from the example app on macOS 26 by CI.
+Rendered from the example app on macOS 27 by CI.
 
 | Menu bar panel | Settings |
 | :---: | :---: |
@@ -52,7 +52,7 @@ Rendered from the example app on macOS 26 by CI.
 - **Shortcut model** (`KeyShortcut`): parses `"⌘⇧K"`, `"cmd+shift+k"` and `"Control-Option-Space"`, shows itself as macOS menus do (`⇧⌘K`, modifiers in ⌃⌥⇧⌘ order), knows virtual key codes and converts to SwiftUI's `KeyboardShortcut`.
 - **Update prompt** (`UpdateChecker`, `UpdatePromptView`, `UpdateBanner`, `UpdatePromptWindow`): reads a JSON feed, compares semantic versions, respects the minimum macOS of a release, remembers Skip This Version and Remind Me Later, and lets critical releases through.
 - **Status item text** (`StatusItemTitle`): counts (`99+`), countdowns (`24:13`, `1:02:03`), percentages, truncation with `…`.
-- **Liquid Glass**: `.glass` and `.glassProminent` buttons on macOS 26, bordered buttons on macOS 14 and 15. Every macOS 26 API is behind an availability check.
+- **Liquid Glass**: `.glass` and `.glassProminent` buttons on macOS 26+, bordered buttons on macOS 14 and 15. Every macOS 26 API is behind an availability check.
 - **Swift 6 strict concurrency**, zero dependencies, the logic tested with Swift Testing.
 
 ## Installation
@@ -67,7 +67,7 @@ Or add it to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/halilozel1903/MenuBarKit", from: "1.0.0")
+    .package(url: "https://github.com/halilozel1903/MenuBarKit", from: "1.1.0")
 ]
 ```
 
@@ -248,7 +248,7 @@ The rules live in `UpdatePolicy` and need no network:
 
 ## How it works
 
-| | macOS 26 | macOS 14 and 15 |
+| | macOS 26+ | macOS 14 and 15 |
 | --- | --- | --- |
 | Footer, banner and prompt buttons | `.glass`, `.glassProminent` | `.bordered`, `.borderedProminent` |
 
@@ -271,8 +271,8 @@ The screenshots come from `scripts/screenshots.sh`. Launched with `-screenshot <
 
 ## Requirements
 
-- Xcode 26 or later (Swift 6.2 toolchain)
-- macOS 14+ (Liquid Glass automatically on macOS 26)
+- Xcode 26 or later (Swift 6.2 or newer); built and tested with Xcode 27 and Swift 6.4
+- macOS 14+ (Liquid Glass automatically on macOS 26+)
 
 ## Contributing
 
