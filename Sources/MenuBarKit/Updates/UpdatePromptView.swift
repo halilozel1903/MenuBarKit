@@ -120,15 +120,22 @@ public struct UpdateBanner: View {
             HStack(spacing: 10) {
                 MenuBarIcon(systemImage: "arrow.down.circle.fill", tint: release.isCritical ? .orange : .blue)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("Version \(release.version.shortDescription) is available")
-                        .font(.callout.weight(.medium))
-                        .lineLimit(1)
+                    // A narrow panel has no room for the whole sentence next to the buttons.
+                    ViewThatFits(in: .horizontal) {
+                        Text("Version \(release.version.shortDescription) is available")
+                        Text("Version \(release.version.shortDescription)")
+                    }
+                    .font(.callout.weight(.medium))
+                    .lineLimit(1)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Version \(release.version.shortDescription) is available")
                     if let onShowDetails {
                         Button("What's New", action: onShowDetails)
                             .buttonStyle(.link)
                             .font(.caption)
                     }
                 }
+                .layoutPriority(1)
                 Spacer(minLength: 4)
                 Button("Later") { checker.remindLater(release) }
                     .controlSize(.small)
