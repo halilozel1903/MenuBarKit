@@ -140,9 +140,11 @@ public struct UpdateBanner: View {
                 Button("Later") { checker.remindLater(release) }
                     .controlSize(.small)
                     .menuBarButtonStyle()
+                    .fixedSize()
                 Button("Update") { checker.download(release) }
                     .controlSize(.small)
                     .menuBarProminentButtonStyle()
+                    .fixedSize()
             }
             .padding(10)
             .background(Color.accentColor.opacity(0.1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
